@@ -58,7 +58,7 @@ final class SpriteBank {
 
     init() {
         let dirs = resourceDirectories()
-        for name in ["idle", "blink", "walk", "run", "sit", "sleep", "jump", "play", "stretch"] {
+        for name in ["idle", "walk", "run", "sit", "sleep", "jump", "play", "stretch"] {
             for dir in dirs {
                 var list: [Frame] = []
                 var i = 0
@@ -93,26 +93,26 @@ func A(_ sheet: String, _ frames: [Int], _ fps: Double, loop: Bool, right: Bool)
     return Anim(sheet: sheet, frames: frames, fps: fps, loops: loop, facesRight: right)
 }
 
+// All artwork faces right. Idle frames 2-3 have the eyes closed (used for blinking).
 let ANIMS: [String: Anim] = [
-    "idle":       A("idle",    [0, 0, 1, 1, 0, 0, 3, 3, 4, 4, 3, 3], 4,   loop: true,  right: false),
-    "blink":      A("blink",   [0, 1, 2, 3, 4, 5, 6],                14,  loop: false, right: false),
-    "content":    A("idle",    [5, 6, 6, 5, 2, 2],                   3,   loop: true,  right: false),
-    "walk":       A("walk",    [0, 1, 2, 3, 4, 5, 6, 7],             10,  loop: true,  right: false),
-    "run":        A("run",     [0, 1, 2, 3, 4, 5, 6],                15,  loop: true,  right: false),
-    "sitDown":    A("sit",     [0, 1, 2, 3],                         9,   loop: false, right: false),
-    "sit":        A("sit",     [3, 4, 3, 6, 7, 6, 4, 3, 5, 4],       2.5, loop: true,  right: false),
-    "sitContent": A("sit",     [5],                                  1,   loop: true,  right: false),
-    "standUp":    A("sit",     [3, 2, 1, 0],                         10,  loop: false, right: false),
-    "lieDown":    A("sleep",   [0, 1, 2, 3],                         5,   loop: false, right: false),
-    "sleep":      A("sleep",   [4, 5, 6, 7, 8, 7, 6, 5],             1.6, loop: true,  right: false),
-    "wake":       A("sleep",   [3, 2, 1, 0, 0],                      6,   loop: false, right: false),
+    "idle":       A("idle",    [0, 0, 1, 1, 0, 0, 4, 4, 5, 5, 4, 4], 4,   loop: true,  right: true),
+    "blink":      A("idle",    [1, 2, 3, 3, 2, 1, 0],                14,  loop: false, right: true),
+    "content":    A("idle",    [6, 7, 7, 6, 2, 3, 3, 2],             3,   loop: true,  right: true),
+    "walk":       A("walk",    [0, 1, 2, 3, 4, 5, 6, 7],             10,  loop: true,  right: true),
+    "run":        A("run",     [0, 1, 2, 3, 4, 5, 6, 7],             15,  loop: true,  right: true),
+    "sitDown":    A("sit",     [0, 1, 2, 3],                         9,   loop: false, right: true),
+    "sit":        A("sit",     [3, 4, 3, 3, 4, 4, 3, 4],             2.5, loop: true,  right: true),
+    "sitContent": A("sit",     [4],                                  1,   loop: true,  right: true),
+    "standUp":    A("sit",     [3, 2, 1, 0],                         10,  loop: false, right: true),
+    "lieDown":    A("sleep",   [0, 1, 2],                            5,   loop: false, right: true),
+    "sleep":      A("sleep",   [2, 3, 4, 5, 4, 3],                   1.6, loop: true,  right: true),
+    "wake":       A("sleep",   [5, 1, 6, 7, 7],                      6,   loop: false, right: true),
     "crouch":     A("jump",    [0],                                  1,   loop: true,  right: true),
     "air":        A("jump",    [1, 2, 3, 4],                         0,   loop: true,  right: true),
     "land":       A("jump",    [5, 6, 7],                            11,  loop: false, right: true),
     "held":       A("jump",    [1, 1, 2, 1],                         3,   loop: true,  right: true),
-    "playBow":    A("play",    [0, 1, 2, 1, 0, 1, 2, 1, 0],          8,   loop: false, right: true),
-    "happy":      A("play",    [3, 4, 5, 6, 7, 6, 5, 4, 3],          9,   loop: false, right: false),
-    "stretch":    A("stretch", [1, 2, 3, 4, 5, 4, 5, 6, 7],          6,   loop: false, right: true),
-
+    "playBow":    A("play",    [1, 2, 3, 2, 3, 2, 1],                8,   loop: false, right: true),
+    "happy":      A("play",    [7, 6, 5, 4, 5, 6, 7],                9,   loop: false, right: true),
+    "stretch":    A("stretch", [1, 2, 3, 4, 3, 4, 5, 6, 7],          6,   loop: false, right: true),
 ]
 

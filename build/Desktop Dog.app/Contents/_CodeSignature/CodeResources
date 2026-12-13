@@ -8,285 +8,249 @@
 		<data>
 		lMZ58zf+VfRAAY3oHoIl+vUMSuI=
 		</data>
-		<key>Resources/frames/blink_0.png</key>
-		<data>
-		qGdoy/dGXogMuSwWmRlzfRJdzCU=
-		</data>
-		<key>Resources/frames/blink_1.png</key>
-		<data>
-		qpC4C2iNvcWuiFeKCvzmEjfJYcY=
-		</data>
-		<key>Resources/frames/blink_2.png</key>
-		<data>
-		OpRfJ/EtoR0xZnItgwivsfREXS8=
-		</data>
-		<key>Resources/frames/blink_3.png</key>
-		<data>
-		xJeki72Tp8oAhjwUzPjvTYuSt+Y=
-		</data>
-		<key>Resources/frames/blink_4.png</key>
-		<data>
-		MyTvgDP676DMo9kQ5JzulhEDIdY=
-		</data>
-		<key>Resources/frames/blink_5.png</key>
-		<data>
-		YZEmICn3IcoZSrWm+OnQ1Xiba0g=
-		</data>
-		<key>Resources/frames/blink_6.png</key>
-		<data>
-		IdQ0RnVGeZGAP5UdelAsKmb29qk=
-		</data>
 		<key>Resources/frames/idle_0.png</key>
 		<data>
-		dUsDzoJp22JhRLfWy0Feyteglbw=
+		qPQZcVpFbEQMEcQ+PqK3YfMNi3Y=
 		</data>
 		<key>Resources/frames/idle_1.png</key>
 		<data>
-		+MIb+8C9BJmjaDC056Vpx3Dz3f0=
+		FBjVLGp43rFqGCCLjEwlpqICurY=
 		</data>
 		<key>Resources/frames/idle_2.png</key>
 		<data>
-		ya5Zx1xtrwUiOndoVM5hoGx6uhA=
+		8pg4hToBr50HAWMMe6P6GIzVpd0=
 		</data>
 		<key>Resources/frames/idle_3.png</key>
 		<data>
-		+v0Jk28JXRLsQq9nvNpMV/hoBtg=
+		KgkVrPxISIGs7eJJ5qI7XCEeFQ0=
 		</data>
 		<key>Resources/frames/idle_4.png</key>
 		<data>
-		YUo37F0HL9h6smC0nXkWETl2rlk=
+		D1l7GPFuBugmuGCuSqLyTyNMan4=
 		</data>
 		<key>Resources/frames/idle_5.png</key>
 		<data>
-		VqXKS5CtfvgNGsU8Y9M7xlcdkl0=
+		3a9eICOXFERnJharbDbpD9dKdW0=
 		</data>
 		<key>Resources/frames/idle_6.png</key>
 		<data>
-		07sgpvq3EbCDX8PCM1e0KSgU5fk=
+		5XzS3xpbS6JRWpm/E480zdxEddo=
+		</data>
+		<key>Resources/frames/idle_7.png</key>
+		<data>
+		HEBmWd/yDLdPA5wGuo1pyQgwyBs=
 		</data>
 		<key>Resources/frames/jump_0.png</key>
 		<data>
-		y158YwVNcDml/bMfb3SkZuEozPI=
+		sj0YkzMgc28EURpHZOAMJF81sLU=
 		</data>
 		<key>Resources/frames/jump_1.png</key>
 		<data>
-		j+7ayg1gd1CZkHeffQ9nd3SkAV0=
+		LTUSsMam9C7AUKbfDA6OQipEfeI=
 		</data>
 		<key>Resources/frames/jump_2.png</key>
 		<data>
-		7/I/+KLe8NDIyTT3xWsyLh9J+Z4=
+		xA7Zvs2Y2rIh/h4fMQ1NUqkKLl8=
 		</data>
 		<key>Resources/frames/jump_3.png</key>
 		<data>
-		ZjU9jeGSWRJSr5xD9Yo9r0yEzHQ=
+		xBAbj5YjvPV52Iiu/6fS8yVS9K0=
 		</data>
 		<key>Resources/frames/jump_4.png</key>
 		<data>
-		h/IsP1VyA8ATGlz0TrT3m3GrDyU=
+		J77VdEhxJn7ciCOAHJRBu4TVVKg=
 		</data>
 		<key>Resources/frames/jump_5.png</key>
 		<data>
-		Xx6QLr6+MwkGStqCvZPxn0nHvgs=
+		mIWmDyNvcJErgl5gx11Q1XL5m2Q=
 		</data>
 		<key>Resources/frames/jump_6.png</key>
 		<data>
-		FQDvjKJMWygL6pu8s97ZTSDuTn4=
+		+vaEBj2otP8OZpvkXqK1s8kyZwY=
 		</data>
 		<key>Resources/frames/jump_7.png</key>
 		<data>
-		AxsDXiARz2Q63kOiYTJJ42EfxCA=
+		sFsRBnu56e0D01BsDtLyKSTeO0I=
 		</data>
 		<key>Resources/frames/play_0.png</key>
 		<data>
-		wlZNLrjZMO4FOibgAArFw1ZOY2Y=
+		WTGPfflP/fJ/2Tt4oYzaR+5KgeM=
 		</data>
 		<key>Resources/frames/play_1.png</key>
 		<data>
-		SuEotUF2bANYmJUslowEADSpm/o=
+		ggixdhYQsb8p3REwEIgYB9oxIqE=
 		</data>
 		<key>Resources/frames/play_2.png</key>
 		<data>
-		4Lq7Wwh1ROSorv7/LLgphoPvHr8=
+		FkpLLeWCNMdzMa8C1VSn9zw0R60=
 		</data>
 		<key>Resources/frames/play_3.png</key>
 		<data>
-		U5ulkcLu0ZgiKjik0XQNY3a8PiA=
+		x+4yPM8F13WCyPUyTnUXg43uPZw=
 		</data>
 		<key>Resources/frames/play_4.png</key>
 		<data>
-		16fYYIrtqPt9c3hc47SC5T/dABQ=
+		QEB5dSWcl0mKK4r3DcJfcMng3eQ=
 		</data>
 		<key>Resources/frames/play_5.png</key>
 		<data>
-		55GtoCnLfVQU3IFdsOJzFMSvC0Q=
+		q/pn47u3IbBLgXVUfn8WMUp0+j8=
 		</data>
 		<key>Resources/frames/play_6.png</key>
 		<data>
-		Jg9h8OU+9CApYVsKSTf2IymsjMI=
+		JS1QOFj0ku73FpR8nFMJIAvik58=
 		</data>
 		<key>Resources/frames/play_7.png</key>
 		<data>
-		9qjdnRIbKgYPd8Fdp4bnIeHzFBA=
+		fgnOOk5w0HtX0sshlYAxmDIzjzM=
 		</data>
 		<key>Resources/frames/run_0.png</key>
 		<data>
-		ImJtKqoMVwX0qAWSfOqPV2NFiOA=
+		86v08QuKliVimqSaHQast37q1ZY=
 		</data>
 		<key>Resources/frames/run_1.png</key>
 		<data>
-		e9iGH9UKomD++4pBvh275VCrMjQ=
+		sCtO0bFoKkz9pWoLPrSdEYf+SBg=
 		</data>
 		<key>Resources/frames/run_2.png</key>
 		<data>
-		mQH7o1nyRwqIxugdz6vRI2rVro0=
+		ay2WDmx03mkJDYRn7lGGXcrDCmk=
 		</data>
 		<key>Resources/frames/run_3.png</key>
 		<data>
-		FppQKzZ1CJXWb5690llskGtFXuE=
+		ty15EXwHPfi0uUN5bo/pA10CSJk=
 		</data>
 		<key>Resources/frames/run_4.png</key>
 		<data>
-		EeD8RUtcxL4cP+62PfTnXflIp90=
+		Gwp0gfvAcI30y0geO7IEV/fvoU8=
 		</data>
 		<key>Resources/frames/run_5.png</key>
 		<data>
-		rm+FF2xrZzP8fqNeEo4yurtnihg=
+		aRRDaGbldwwf7iEe/scsRjropgo=
 		</data>
 		<key>Resources/frames/run_6.png</key>
 		<data>
-		oww9Y9CxGBjIwmCYVSKXRf4964s=
+		/hvkCoveby59oA/HxL/qdFA1Udw=
+		</data>
+		<key>Resources/frames/run_7.png</key>
+		<data>
+		LQf1N4qgI6j8EUJni/YxfMh/G44=
 		</data>
 		<key>Resources/frames/sit_0.png</key>
 		<data>
-		rG6g3c0pjW6V1jUYAN5rr4dtjrU=
+		+Zw6cmp5droqhugLKn3oK5PD634=
 		</data>
 		<key>Resources/frames/sit_1.png</key>
 		<data>
-		IVe5I4+9f7EezvR9al2Y5BRkK4U=
+		Z2ZvGKTadlr/znNXPqCfUOCx60E=
 		</data>
 		<key>Resources/frames/sit_2.png</key>
 		<data>
-		YlofYDWUKlZsi6i/XP71/V3jZXc=
+		38t8ZVu+d0uT37RGApFgR5S+yiM=
 		</data>
 		<key>Resources/frames/sit_3.png</key>
 		<data>
-		cFYmDt9I6GhuvFSNkrIkv/43dj8=
+		G7qfMYAWGnV6kJIB6R5A5K8gtpk=
 		</data>
 		<key>Resources/frames/sit_4.png</key>
 		<data>
-		39ezFFITRy0eb8USmYtxiVA/spo=
-		</data>
-		<key>Resources/frames/sit_5.png</key>
-		<data>
-		+UuJOLXMXo4j7PpuUp64BQCkIAU=
-		</data>
-		<key>Resources/frames/sit_6.png</key>
-		<data>
-		cxYDNpxlGjXKcn6WCtZOh4YwXug=
-		</data>
-		<key>Resources/frames/sit_7.png</key>
-		<data>
-		XbyB/DGBlk6QiHEB2O4iiGhcbfQ=
+		SYlzAsBmcPMnkJGJm+ZO5NF7064=
 		</data>
 		<key>Resources/frames/sleep_0.png</key>
 		<data>
-		cZ9j1gseSVXoq755WTDY+qmTAOY=
+		LlGVcA9mTXl21QGXaFIeEe4w09o=
 		</data>
 		<key>Resources/frames/sleep_1.png</key>
 		<data>
-		47YsILOiGq9nyCkkdDA7oClbcvg=
+		4gN+ghiHQlqXdMUJpgEOiutSQH0=
 		</data>
 		<key>Resources/frames/sleep_2.png</key>
 		<data>
-		dYXQhDVMHzul36G1pSj3Q9JydZw=
+		eO5DsokECMSVMDEuitIffQKjlE4=
 		</data>
 		<key>Resources/frames/sleep_3.png</key>
 		<data>
-		//DHZL0g4QVGP+7OIZgHH1ceFpw=
+		eFQAWdgXeDKKwg8LUaBtDufaCTQ=
 		</data>
 		<key>Resources/frames/sleep_4.png</key>
 		<data>
-		ZcUQPgGcY7s6FsJGEGyK+PvGZqw=
+		wM/nEVBw02mD3Gw1SUYzjKTKn5I=
 		</data>
 		<key>Resources/frames/sleep_5.png</key>
 		<data>
-		MwjB8q7kLHWDrrPdihbItEjE2ZU=
+		kJwisMsG81s9q3AlrXIp8lyOuFI=
 		</data>
 		<key>Resources/frames/sleep_6.png</key>
 		<data>
-		F9fsRq9e7U7689foS36z1Sojg2k=
+		rTJWRotS47fUXxP+uHOEVbjeyOw=
 		</data>
 		<key>Resources/frames/sleep_7.png</key>
 		<data>
-		eBJEq7IpwHyX10hSxQS037Xh8LU=
-		</data>
-		<key>Resources/frames/sleep_8.png</key>
-		<data>
-		/Eg+ce4Pq3I3x3b5JlSK/WVZUMw=
+		/7xS/PhJlygoIfvESaq92cV+Tjc=
 		</data>
 		<key>Resources/frames/stretch_0.png</key>
 		<data>
-		TwiD9BPmVZW40hfg+SX0aTjNib4=
+		6Jcsx27SA4JnfSASkOO53qmzAdY=
 		</data>
 		<key>Resources/frames/stretch_1.png</key>
 		<data>
-		o9ZUHaGy50zaKpmPGGnYcWnPEpk=
+		MLttmB4tkeX+iEL/gMvjoKc8tcE=
 		</data>
 		<key>Resources/frames/stretch_2.png</key>
 		<data>
-		uNGB/aAmW5BOYkE9JfBkFIw7W1I=
+		iBs9MF0vt1VWi9WZIaxuGzhAD+o=
 		</data>
 		<key>Resources/frames/stretch_3.png</key>
 		<data>
-		peVPTCrvZQiepN81dEpiHDuL0+A=
+		Nbedo1M54pLvx+9+jLsgqnr8hDQ=
 		</data>
 		<key>Resources/frames/stretch_4.png</key>
 		<data>
-		xbfN60s9halY4ewihmtu8kbuHiI=
+		tnfqx7DhEmt05Mv20QKcPFQ2DwI=
 		</data>
 		<key>Resources/frames/stretch_5.png</key>
 		<data>
-		is3YPPhTssktpV0uQszFn1tUhyg=
+		WLVZ9kJXrzSp+4hHCI7UqSJlW4A=
 		</data>
 		<key>Resources/frames/stretch_6.png</key>
 		<data>
-		Xy0LSOJtGfBzON2bZrpp2ZaV4ig=
+		/5beEiKiRoyUIh6bwlUfwgvpSOk=
 		</data>
 		<key>Resources/frames/stretch_7.png</key>
 		<data>
-		7J2LLHoF8UEWHHaZ/kIG7W/JSOE=
+		2gq780oX1fU17ZhAY91IgwkTRiM=
 		</data>
 		<key>Resources/frames/walk_0.png</key>
 		<data>
-		0IGAz0gxhvxxN6vr0JN/2aowbsA=
+		pFyDFJehonUzfKGl0uDVH+t48sw=
 		</data>
 		<key>Resources/frames/walk_1.png</key>
 		<data>
-		by4L+qFtz1Y4uwuFiPa6+EhJ9hI=
+		WcQoXdjEzZ9U/4yjJ6MfhwDQQRM=
 		</data>
 		<key>Resources/frames/walk_2.png</key>
 		<data>
-		vL09DWNloDG23M+YOQhmEhYTpb8=
+		5/lIAYDGG3zWuWouWICi8IEDXn0=
 		</data>
 		<key>Resources/frames/walk_3.png</key>
 		<data>
-		jt1o6wjCyOVe8nU4TwrDvyGZOE4=
+		QP5WIJn3i+qy/ItDuthMP+DdM5o=
 		</data>
 		<key>Resources/frames/walk_4.png</key>
 		<data>
-		6QutHUMjmR+5DxiXtGUXA7CQ+zY=
+		iPrYUai62z421H+6G2TaZ351p7c=
 		</data>
 		<key>Resources/frames/walk_5.png</key>
 		<data>
-		MusIVTtw1o+WiZO+6+cawNCi8eg=
+		+LBk9vsNm0s0EOVvu3rbPL6oSTw=
 		</data>
 		<key>Resources/frames/walk_6.png</key>
 		<data>
-		qPW8c80Q+5EJ7oUZeeiwoQGAceY=
+		rc3E9hfWHC8oW2r3Jxn9DmWdUX0=
 		</data>
 		<key>Resources/frames/walk_7.png</key>
 		<data>
-		N2Ofw80q3WJBVfx/3+r7xUR5EKI=
+		NYFoWGjwe0k+tFnXtmHYfWIOGE4=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -298,494 +262,431 @@
 			YAuYRfL7E1hMnBkZfH71BQ6RunTOM+AmAyLBru9VDaY=
 			</data>
 		</dict>
-		<key>Resources/frames/blink_0.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			AnvoszVVODhHPa18POcsl8NhTqmb9R/nMYWUU9rBKKQ=
-			</data>
-		</dict>
-		<key>Resources/frames/blink_1.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			5AIIFCQILhCQ3X9A9uBxV5H+LsAfs+dEzHmlKNBAK9w=
-			</data>
-		</dict>
-		<key>Resources/frames/blink_2.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			tBeM58CTEkSd2IFJ78Sh7jzr5tB96xalh37I9YxbN1Y=
-			</data>
-		</dict>
-		<key>Resources/frames/blink_3.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			HYN/4Sw+N7thng1rIfbM1AcN+jNo9rS1cQM3ZtvD2oA=
-			</data>
-		</dict>
-		<key>Resources/frames/blink_4.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			YROY6fnrCxCjFVGRnsZ8Mdi8SfFhFzkVCdvMxmMZ1H0=
-			</data>
-		</dict>
-		<key>Resources/frames/blink_5.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			CtkElixYh3skeMJ05+fZzbwBX0DN3F3iQKulVUg1C3Q=
-			</data>
-		</dict>
-		<key>Resources/frames/blink_6.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			5qUBw5Z97dy78hnk1jtXNL2LtK5FiaVzKesJu0i6PZU=
-			</data>
-		</dict>
 		<key>Resources/frames/idle_0.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			I88zBDWMz90LX3dwJPwpH6CQPYmPZSz0MRD1ifNOEKs=
+			iE3JnSg/c+Fc2oEauewNx4yVQWo5lethIOPaf+jpSyc=
 			</data>
 		</dict>
 		<key>Resources/frames/idle_1.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			+XBtWJ0CB4rm41+kBruSGVuQB10UHA12CYStqQPCcyA=
+			0n9gZlTGPARdhBAfyJO0CfYXx83aVQp17HYOfJuosMs=
 			</data>
 		</dict>
 		<key>Resources/frames/idle_2.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			in/bPZLheqYOuZLod38hYkbeWvx58OdVQugRbRGrvqU=
+			BNhUV74fJ5rIwKcrmnGhXVybsCcdc6oFo1bSF29yeXM=
 			</data>
 		</dict>
 		<key>Resources/frames/idle_3.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			dS5aO6cTQUrDRodjcDEW6qKNYxjkte7fysRzA1f2K3A=
+			6HkDhQSsWBhoZzT+76MPtEVyUj3wMg/dTw7Zf9bwkNc=
 			</data>
 		</dict>
 		<key>Resources/frames/idle_4.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			VUbRvEmiuyGl62nWglsyjqR5v2e6ZMQnV/yNFKtDTbs=
+			8EVFmXELbhAecjXZALuVfdrhcC+U/W035IB8m/4Qcy0=
 			</data>
 		</dict>
 		<key>Resources/frames/idle_5.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			nVvAclgjFKQkcBaV7ExujIFgVY+8fBbbJveFEA7NL80=
+			9iqmxLBM6Sm81qv9gjWvRCN1EKD63tnhsc+CDd2tXpk=
 			</data>
 		</dict>
 		<key>Resources/frames/idle_6.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Jd/YUOvtYJjDmhaMSXlKjzer7VFWKani/dNYnwDG73Y=
+			+YoKk3bINc0/ieSms7wMufTPKBlRSXLLZdw1nAobHdw=
+			</data>
+		</dict>
+		<key>Resources/frames/idle_7.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6jjMj2sSEl7DsF3R6rFN9gjOZFAF3hhqvr+EIm0ce4g=
 			</data>
 		</dict>
 		<key>Resources/frames/jump_0.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			gjujLS+xpUlKF31JzS0JBoDZA/1xn1sZk5ZYvbXythI=
+			2GJC8y9RbH+KNthvywwZdycuaM0BYMaQsH38Aijm8eA=
 			</data>
 		</dict>
 		<key>Resources/frames/jump_1.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0DRsxBvvNLKugZFgbX5RE/B9Ylo+S8NmuCK5rQ9oiJ0=
+			rKvj1nYpl+UhiQyqF8xCStiWw4DxLVkkMzqfoPMMgmc=
 			</data>
 		</dict>
 		<key>Resources/frames/jump_2.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0D28KxM0zZSS5Ajy2y+3YNu7ZgTcVi3ykjxsPV8GUEc=
+			P5rPfJErGNuKswS4C0u+m5zyyKGolLQP1EpkZe8Is4g=
 			</data>
 		</dict>
 		<key>Resources/frames/jump_3.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			c1A5lajTF8X5g04bbR7JJHnnpU3HfH9PQe5ENzErSUs=
+			45pF+vEmU1WCdZenP64mulRKcFfllNNjG+VbU7t8ne4=
 			</data>
 		</dict>
 		<key>Resources/frames/jump_4.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			DjkF5AyeyWJDe6CKI9iIxpHz5gNQ4eVjJXC9KLGmRsM=
+			vW4ATSTNjjEkmjAj3KCygqvkb3h9VTLZ7gBZah/Rge0=
 			</data>
 		</dict>
 		<key>Resources/frames/jump_5.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			iXhc6Z/2RVjCJ0S9JjkTd5e6FefgFS1pyTDEAflJN24=
+			MyWbThDzcrHVleO+wsREHKbp9MUWWmif4pUe3I9YZ7Q=
 			</data>
 		</dict>
 		<key>Resources/frames/jump_6.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			veAk26u37J1omKYYeDsVcy3/li63H7Lzhbt75DrBMXs=
+			MWDwloP8o6Ps6U8C0VPRxnFuvZCoEXZiBcgri/5wZUs=
 			</data>
 		</dict>
 		<key>Resources/frames/jump_7.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			1Wcc6rILV0lU6qcK46P4pERzm+hugQ0je6gzvR7SOJI=
+			cYZOLV1ixT8jrGEF7hT9VcXqfEjTAjO/VzqJ1khm/fQ=
 			</data>
 		</dict>
 		<key>Resources/frames/play_0.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			T20rSMS2bTC5gp4SGIt4CRmirwFs5E74Q4e5Lcu4Nt8=
+			Fl56zjx5MQZ30jgdx9VRrHaZsuD3G41EUETGG6QCJn0=
 			</data>
 		</dict>
 		<key>Resources/frames/play_1.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0tNmWhfvK/8+9IkuKL9fmyDBfs1FmTP+8kBSbAHeCgQ=
+			dzPYex3tQOPvu5EbVIzY5OnJVQc/z5YrcsplFYLndxk=
 			</data>
 		</dict>
 		<key>Resources/frames/play_2.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			PGLgNRZNo06jluBkXTfxEI+ELlKGhCdd/XspHnsvPFU=
+			KqQYvk6gxiBUeGPVOMvP7/oNTU1WyJoaeRAD1TYM7eM=
 			</data>
 		</dict>
 		<key>Resources/frames/play_3.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			cghmXWf4VnDzr1idbFofSrmszNLu4Io6njLvBOYf4Hk=
+			GIyYV0KjXKY6fGMSoGlRkTPIRc4P0UaQXipzE8deOT8=
 			</data>
 		</dict>
 		<key>Resources/frames/play_4.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			54UJrxTylvKC4ysxR6gn2sR9cAPyA3G/mrYyhJh6uoI=
+			1h2EjEqZujfvnvsLADvzmeK/9VGMPCOkEYdoUWn+XFM=
 			</data>
 		</dict>
 		<key>Resources/frames/play_5.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Vf3ndvLUk1a4qkxGjfBKi+VvNRFS6NPxth3+cup/vKo=
+			lVQ6mQup4n22EnlGEYKlwb+UypUNG1pihiIKUDJrK0Q=
 			</data>
 		</dict>
 		<key>Resources/frames/play_6.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ydXMVineG9Bwz0qm+QP/Lf4JRwO3Y8fM7vQFj1nSO44=
+			i6fDtDl4AFNXA8ASXhKrtfesDPSjLgJlUDCROCH+Ap8=
 			</data>
 		</dict>
 		<key>Resources/frames/play_7.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			fS+7LFeVo2IeyAsOktiSUph7wCcRQPG+Pbktk/Lb++I=
+			rvtv5dNyp7l1cDVXsuh0FQjQBedF1nyoXZr6V64lwQk=
 			</data>
 		</dict>
 		<key>Resources/frames/run_0.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			7rAJbyQb0LnESE///GK9Q5pNN1OBtS+cu/e/BeX72fA=
+			EiuBeMarpoBzllAjITevtKQwq+5KeD/4uU03opY4+L0=
 			</data>
 		</dict>
 		<key>Resources/frames/run_1.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			CbspR9lIE9mtS47WGVpszE1BC2dzKexiQphj4CrDRz4=
+			Fvx3qQETRC41HFTOeBeeMfGsK2nnKefSLOt/y+2oi8A=
 			</data>
 		</dict>
 		<key>Resources/frames/run_2.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			nupURLzLxABLYVip0U2LLfvRXTyFuyi1XO0aDx7mO6c=
+			L1IhzfxpwHTvapLNz115Jh68mXRqygddIV9BvIfz1/c=
 			</data>
 		</dict>
 		<key>Resources/frames/run_3.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			6qW9YZ9or9axhgbHhheF8ld78/2066dqOwGKO1q4vIY=
+			bMeL0SsFGfw2BYwXfK+qytY6yqmqorHQTru14l4LRLw=
 			</data>
 		</dict>
 		<key>Resources/frames/run_4.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ehFWe4tyEuM2Qq2QtJkIOzDbsc01Rn8mNCvv8JVEMrI=
+			qQhuitSdVNEChLgMSoXTgQ5cpM7ivIeUhal+vBZzB2I=
 			</data>
 		</dict>
 		<key>Resources/frames/run_5.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0dKJM3s+SUZ1oMTgcsP/5AKj8tMpEfJdlu3IHNLT8Gs=
+			gEwZNdaecW09sL2vw7GvOVmYPb4Nl4Bf0Ov6B9wKi9g=
 			</data>
 		</dict>
 		<key>Resources/frames/run_6.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vCSiWNAFKtcxKyvdvCDxETIZGNasKcdUCSjP5ld0Zlk=
+			zP4calrZRiMsB7xtJ8Pk4ZHdjfxTYbV9kscg1Qsv7Aw=
+			</data>
+		</dict>
+		<key>Resources/frames/run_7.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3mzqh+UMOATcPAYGyr6YUk+Ii76SIwLu3KqASZkDsAc=
 			</data>
 		</dict>
 		<key>Resources/frames/sit_0.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			M422Z9tYwQGL1eGFdCPdRwGc6OTm9lBHurrPlee9EqM=
+			nPfxpGpi4wytuxdN+7YPT5z9kOTeZJONVPThoErSFfQ=
 			</data>
 		</dict>
 		<key>Resources/frames/sit_1.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0EmbevwaxRCyXRM6Az45HlIwS5notdju1Ht+/lnZ40Q=
+			urKfvagdXUnu683AwAlH1zJvalEcaXbRZ5o0KUVHzV8=
 			</data>
 		</dict>
 		<key>Resources/frames/sit_2.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			tk7esG2iTTqfrhYrGPvzmK3UGxrqP6DZ8yRQ9R75VSs=
+			MdPLWbVGRt0bHsGBIct8ralIoBSrXvRBy/AO22DUsQg=
 			</data>
 		</dict>
 		<key>Resources/frames/sit_3.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vour3r3x2sUm4tbVTcV7kewXz9r2fEOSPiGxqXBl5Ww=
+			Li0jYDmlLUOKvtlM025YKO0qP03StksqUFFBIwP58pc=
 			</data>
 		</dict>
 		<key>Resources/frames/sit_4.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AjfRJYGFtaZPp3j5Dgt7IYobTOOA3VVR37/wCFJHuwA=
-			</data>
-		</dict>
-		<key>Resources/frames/sit_5.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			Sa+2oJ6fSypih/bJKcyjAWC0KjA2bMzySuQpUkiFk68=
-			</data>
-		</dict>
-		<key>Resources/frames/sit_6.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			eW1q1rKwZ1nUppzd6+KZwwo2D7Q6BzGanHc7Lnt7Rto=
-			</data>
-		</dict>
-		<key>Resources/frames/sit_7.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			RfdbVtdOfSrXJQ13NLLw0Y7rHrS4Zht25IC26YGaVR0=
+			phOh58FGOBwnDdquFW6qkdEDrsBV/YOKtVD0NAnRPes=
 			</data>
 		</dict>
 		<key>Resources/frames/sleep_0.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			HT7Z+xezPtO/Y1hk5VnJO53hJQyJ9DWAGYJHBvB9od4=
+			+i+zK7OzzRKlI/Kfqjtx+UBqfqnWI2oPkZ9KBH2cOQg=
 			</data>
 		</dict>
 		<key>Resources/frames/sleep_1.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			PtXJYNkfFuMm84Qy+1rWPZKBoSpsNvlfPn+6JDrMVms=
+			LpPj60E1HxEIy4Bj51eCQwrBGIq2aDg1LfcZ31bHDIU=
 			</data>
 		</dict>
 		<key>Resources/frames/sleep_2.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			rfmMm7ynaur1ZnDlxrjCnWsHBp7O+M/Vp1nNnipraI0=
+			uU4WxDRVitDH89MHS92HiV1wh8TmkD+EXhDUFlN16oM=
 			</data>
 		</dict>
 		<key>Resources/frames/sleep_3.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			oiETUhYA70iETWqH7PS8PPY1OjUdVa2hMk1QBOiiL9M=
+			XM5WNY/Oli2ystW08j6FBkaIIdXaOSklGKUsYvmqQ34=
 			</data>
 		</dict>
 		<key>Resources/frames/sleep_4.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			VW4fcnF2eAm5+uRqcgvU2fCNkA2lAPyOHMkS8JH8ono=
+			aLey1siMmg4/4wqotPBp3HWguPw3GtgtgmrcJyevtE8=
 			</data>
 		</dict>
 		<key>Resources/frames/sleep_5.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			NvxE8pd7lt8aW2+TBElhkZU1YxkOoKf0WvleZB4r75s=
+			8+c27tBvN9bDBPfF/k2jqBkYd59FPUCTVY5XW6X19LY=
 			</data>
 		</dict>
 		<key>Resources/frames/sleep_6.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			6KtbCwQuoCyDW+2DRK9EKdCbMrre8uUYVPi2fiVzKXk=
+			VjU0qVsLM3NCkPnmlVmc7AgFdXQi9dw0sV1IHpkE8x0=
 			</data>
 		</dict>
 		<key>Resources/frames/sleep_7.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			f6kSBW9IP4pATiZFqyKFGpmWk+6h7R97x+L0g3s1ISs=
-			</data>
-		</dict>
-		<key>Resources/frames/sleep_8.png</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			sDo8oO9fTtK+cyoQk9Sm/EprwZsI2BIzOXUVC8fhWCM=
+			YD0JEWWs93VcYWyyyzzvpBwuNDPch9qzGSaem6misAw=
 			</data>
 		</dict>
 		<key>Resources/frames/stretch_0.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			8joWlzdpiZBKyoIsGWDhD7uhtDc5zXELcoHPQZGECQA=
+			GyCq9puv+rJc0V7wZ28bHGSkxpOA10jb7sViKgUBHxA=
 			</data>
 		</dict>
 		<key>Resources/frames/stretch_1.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZEPSNBq/La5i+bmnY59jeWsA9+SjuvV9gE0sRsL7TsA=
+			Y1ytJri7JGDx3hzLg59KwWBzz1/gzL1ssuhgh7QvOr0=
 			</data>
 		</dict>
 		<key>Resources/frames/stretch_2.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			pP584V75YZDY916+MFCsEWd1mT0GP/m/im2ytdHZ9fQ=
+			Cmp1TJvFCN9tm7xwxExQhWVcERzvc5ZtXKo4OzsVpC8=
 			</data>
 		</dict>
 		<key>Resources/frames/stretch_3.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			BsDOUbrGZQRJpJ2iDx+4C1lfc0mBj/BtKeV3JKGDYPU=
+			9KGgP7gZBf1vIdjjeHGPWOQZWl8QKDSSOBFiTdHLM48=
 			</data>
 		</dict>
 		<key>Resources/frames/stretch_4.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SZL42/THnRzSd1Y0zduYdH70WzziwGNoS2FoPr2W1vs=
+			WhXuiSOYL9hrQfDC07gvy1RuFtpmTZfvTwjPlO8Encc=
 			</data>
 		</dict>
 		<key>Resources/frames/stretch_5.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			BwWlkP6fXRf8DLgeSbCF1tzaEf5qreXQS972rGpgbTQ=
+			e9lx3TXxwwvLaEU3V4jVfDWfV8lJBoy3Gpf1ecY6ZL4=
 			</data>
 		</dict>
 		<key>Resources/frames/stretch_6.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Rx88Xx4wCuDHnnFU6qS69pe2yM62oLODwBQUUJ8IfpU=
+			s20RwgHvl5k+Tv6TqtSKqHF4aVZwUQwb3x75LMHDHVg=
 			</data>
 		</dict>
 		<key>Resources/frames/stretch_7.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			PZ4IXaG+ClcxYjM3bemlPl3vrzNbfuAmSjX8UaNR0T4=
+			258q4ujILk4NnGAppg+LAGicomBDdaYOW2VOHwgtBHQ=
 			</data>
 		</dict>
 		<key>Resources/frames/walk_0.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			D7nmwBd4eOrOZHu/y0AzFLJMOhNI6m5L4Z2nfuE2i3c=
+			J+9zrtVpcpp0befD/T6Tb5v6uVnwj+APesz00bsZVw0=
 			</data>
 		</dict>
 		<key>Resources/frames/walk_1.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			W8dyTnEQMrlNV7OWo4PC7bsCH4r7RHBvX66Bv/aYy3c=
+			knoYXaJLd+YKD3nuhnRhIC8ZFOQGL+IX2j2ywr7rago=
 			</data>
 		</dict>
 		<key>Resources/frames/walk_2.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			pm/Xp7zmJUK+/FS5RLbjCkwxeODF4a30dXJ5ssPG1gw=
+			61JquFObGsD/czWvs8FdTrzkMYmeMFdoYXlFTuZZWpQ=
 			</data>
 		</dict>
 		<key>Resources/frames/walk_3.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xXaVHSYMNCftz6gF2ea9WEjrIbetc8xImLgaRk1tZ/M=
+			ebJdIK55r7EIJdhokcSipYBTAo4JsGVzMyUao9IY5cs=
 			</data>
 		</dict>
 		<key>Resources/frames/walk_4.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			m13XZq67bL31oKB+YCabYDzu17zqCOlwwY5JWoT4/Iw=
+			Oc4zWtC4OQvlclJZZcgP+PnxqyJkZdn2jqXfggYpMD4=
 			</data>
 		</dict>
 		<key>Resources/frames/walk_5.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			qJu4T/lgHTlQJa+o4AIKU3PRC8CtxFVslmqucH6KKyM=
+			uDHUcldXNQOBZzzI7r0gju6jnZWidRCKEVG5WazNZiw=
 			</data>
 		</dict>
 		<key>Resources/frames/walk_6.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JTo7QZcneNAmKABxmjUCYdCzRviuPHCZHMk7P+/rgvA=
+			3jypZ8wO9KH7obNBErmgipFooA79wa5ebYZljnRMjMw=
 			</data>
 		</dict>
 		<key>Resources/frames/walk_7.png</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			pYQOM+fpGCyFIRwJrgtdrahMwPHyoL0BTrDMfCAi+3o=
+			la+sorHCF+sBMwc/zlzA+rpXT2VROmLsd/SgnelwH5M=
 			</data>
 		</dict>
 	</dict>

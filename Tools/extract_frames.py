@@ -1,68 +1,69 @@
-from PIL import Image; import numpy as np, json, os
+"""Cuts the v2 sprite sheet (Tools/sheet.png) into 160x128 frames in Resources/frames.
+
+The sheet has an opaque off-white background, so the dog is separated by colour:
+fur is warm (R well above B), the outline is dark; the background and ground
+shadows are neutral grey/white. Small blobs (Zzz, motion lines) are dropped.
+
+Run from the repo root:  python3 Tools/extract_frames.py
+"""
+import os, shutil, sys
+import numpy as np
+from PIL import Image
 from scipy import ndimage
-src=np.array(Image.open('sheet.png').convert('RGBA'))
-al=src[...,3]
-m=al>100
-m[:, :150]=False
-lab,n=ndimage.label(m, structure=np.ones((3,3)))
-objs=ndimage.find_objects(lab)
-sizes=ndimage.sum(m,lab,range(1,n+1))
-big=[i+1 for i in range(n) if sizes[i]>2500]
-small=[i+1 for i in range(n) if 0<sizes[i]<=2500]
-assign={b:[b] for b in big}
-# merge small fragments into nearest big blob if within 6px of its bbox
-for s in small:
-    sl=objs[s-1]
-    best=None
-    for b in big:
-        bl=objs[b-1]
-        dy=max(bl[0].start-sl[0].stop, sl[0].start-bl[0].stop,0)
-        dx=max(bl[1].start-sl[1].stop, sl[1].start-bl[1].stop,0)
-        d=max(dx,dy)
-        if d<=6 and (best is None or d<best[0]): best=(d,b)
-    if best and not (573<=sl[0].start<672): assign[best[1]].append(s)
-blobs=[]
-for b,members in assign.items():
-    mask=np.isin(lab,members)
-    ys,xs=np.where(mask)
-    blobs.append(dict(mask=mask,y0=ys.min(),y1=ys.max()+1,x0=xs.min(),x1=xs.max()+1,cy=ys.mean(),cx=xs.mean()))
-# group into rows by bottom y
-bounds=[0,126,250,358,458,571,672,783,889,1024]
-names=['idle','blink','walk','run','sit','sleep','jump','play','stretch']
-rows={k:[] for k in names}
-for b in blobs:
-    for i in range(9):
-        if bounds[i]<=b['cy']<bounds[i+1]: rows[names[i]].append(b)
-for k in names:
-    rows[k].sort(key=lambda b:b['x0'])
-    print(k,len(rows[k]),[ (b['x0'],b['y0'],b['x1']-b['x0'],b['y1']-b['y0']) for b in rows[k]])
-# keep soft alpha pixels near the dog (antialiased edges) but drop shadows: use alpha where dilated(mask) else 0
-maxw=max(b['x1']-b['x0'] for k in names for b in rows[k]); maxh=max(b['y1']-b['y0'] for k in names for b in rows[k])
-print('max',maxw,maxh)
-SCALE=dict(idle=0.85,blink=0.86,sit=0.93,walk=1.0,run=1.0,jump=1.0,play=1.0,stretch=0.86,sleep=0.92)
-W,H=160,128
-import shutil; shutil.rmtree('frames',ignore_errors=True); os.makedirs('frames')
-meta={}
-for k in names:
-    meta[k]=len(rows[k])
-    for i,b in enumerate(rows[k]):
-        keep=ndimage.binary_dilation(b['mask'],iterations=1)
-        y0,y1,x0,x1=b['y0']-1,b['y1']+1,b['x0']-1,b['x1']+1
-        crop=src[y0:y1,x0:x1].copy()
-        km=keep[y0:y1,x0:x1]
-        crop[~km]=0
-        cm=b['mask'][y0:y1,x0:x1]
-        ys,xs=np.where(cm)
-        cx=xs.mean()
-        sc=SCALE[k]
-        im=Image.fromarray(crop)
-        if sc!=1.0:
-            im=im.resize((round(im.width*sc),round(im.height*sc)),Image.LANCZOS)
-            cx*=sc
-        a=np.array(im); a[a[...,3]<8]=0; im=Image.fromarray(a)
-        canvas=Image.new('RGBA',(W,H),(0,0,0,0))
-        ox=int(round(W/2-cx)); oy=H-3-im.height
-        assert ox>=0 and ox+im.width<=W and oy>=0, (k,i,ox,oy,im.size)
-        canvas.paste(im,(ox,oy))
-        canvas.save(f'frames/{k}_{i}.png')
-json.dump(meta,open('frames/meta.json','w'))
+
+SHEET = sys.argv[1] if len(sys.argv) > 1 else 'Tools/sheet.png'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'Resources/frames'
+W, H, FOOT = 160, 128, 3          # canvas size and paw padding (see Sprites.swift)
+SCALE = 0.85                      # keeps him about the same size on screen as before
+
+src = np.array(Image.open(SHEET).convert('RGB'))
+R, G, B = (src[..., i].astype(int) for i in range(3))
+lum = (R + G + B) / 3
+dog = ((R - B > 22) & (lum < 252)) | (lum < 120)
+
+# (name, panel top, panel bottom, x from, x to); idle and blink share the first row
+PANELS = [
+    ('idle',    3,  146, 165, 1530),
+    ('walk',    148, 281, 165, 1530),
+    ('run',     284, 410, 165, 1530),
+    ('sit',     413, 540, 160, 715),      # the spin frames to the right of the divider are not used yet
+    ('sleep',   543, 655, 165, 1530),
+    ('jump',    658, 771, 165, 1530),
+    ('play',    774, 894, 165, 1530),
+    ('stretch', 897, 1020, 165, 1530),
+]
+
+shutil.rmtree(OUT, ignore_errors=True)
+os.makedirs(OUT)
+counts = {}
+for name, y0, y1, x0, x1 in PANELS:
+    y0, y1 = y0 + 4, y1 - 3                     # stay inside the panel border
+    sub = dog[y0:y1, x0:x1]
+    lab, n = ndimage.label(sub, structure=np.ones((3, 3)))
+    sizes = ndimage.sum(sub, lab, range(1, n + 1))
+    objs = ndimage.find_objects(lab)
+    blobs = sorted((objs[i][1].start, i + 1) for i in range(n) if sizes[i] > 1500)
+    counts[name] = len(blobs)
+    for k, (_, idx) in enumerate(blobs):
+        sl = objs[idx - 1]
+        m = lab[sl] == idx
+        rgb = src[y0:y1, x0:x1][sl]
+        # fill enclosed holes (eye glints, pale fur highlights), but not pockets of plain background
+        holes, nh = ndimage.label(ndimage.binary_fill_holes(m) & ~m)
+        if nh:
+            warm = rgb[..., 0].astype(int) - rgb[..., 2]
+            idx = range(1, nh + 1)
+            hs = ndimage.sum(np.ones_like(m), holes, idx)
+            hw = ndimage.mean(warm, holes, idx)
+            m |= np.isin(holes, [i + 1 for i in range(nh) if hs[i] < 60 or hw[i] > 9])
+        rgba = np.dstack([rgb, (m * 255).astype(np.uint8)])
+        cx = np.where(m)[1].mean() * SCALE
+        im = Image.fromarray(rgba, 'RGBA')
+        im = im.resize((round(im.width * SCALE), round(im.height * SCALE)), Image.LANCZOS)
+        a = np.array(im); a[a[..., 3] < 8] = 0; im = Image.fromarray(a)
+        canvas = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        ox = int(round(W / 2 - cx)); oy = H - FOOT - im.height
+        assert ox >= 0 and ox + im.width <= W and oy >= 0, (name, k, ox, oy, im.size)
+        canvas.paste(im, (ox, oy))
+        canvas.save(f'{OUT}/{name}_{k}.png')
+print(counts)
