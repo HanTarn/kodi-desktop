@@ -97,7 +97,7 @@ let ANIMS: [String: Anim] = [
     "idle":       A("idle",    [0, 0, 1, 1, 0, 0, 3, 3, 4, 4, 3, 3], 4,   loop: true,  right: false),
     "blink":      A("blink",   [0, 1, 2, 3, 4, 5, 6],                14,  loop: false, right: false),
     "content":    A("idle",    [5, 6, 6, 5, 2, 2],                   3,   loop: true,  right: false),
-    "walk":       A("walk",    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 24, loop: true, right: false),   // rigged, see Tools/rig_walk.py
+    "walk":       A("walk",    [0, 1, 2, 3, 4, 5, 6, 7],             10,  loop: true,  right: false),
     "run":        A("run",     [0, 1, 2, 3, 4, 5, 6],                15,  loop: true,  right: false),
     "sitDown":    A("sit",     [0, 1, 2, 3],                         9,   loop: false, right: false),
     "sit":        A("sit",     [3, 4, 3, 6, 7, 6, 4, 3, 5, 4],       2.5, loop: true,  right: false),

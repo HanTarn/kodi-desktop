@@ -44,7 +44,4 @@ Come Here! · Play · Nap Time · Wake Up · Chase the Cursor · Size · Hide Do
 | `Sources/Dog+Menu.swift` | the paw menu |
 | `Sources/Sprites.swift` | frame loading and the animation table |
 
-Art: `Resources/frames`. `Tools/extract_frames.py` cuts the sprite sheet into frames.
-The sheet's walk frames weren't a real gait, so `Tools/rig_walk.py` builds the 12-frame walk
-cycle from one clean frame (`Tools/walk_rig_source.png`): the four legs are cut out and swung from
-the shoulders and hips in a real dog's stepping order.
+Art: `Resources/frames`. `Tools/extract_frames.py` cuts the sprite sheet (`Tools/sheet.png`) into frames.

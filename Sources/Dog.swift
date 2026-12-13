@@ -413,7 +413,7 @@ final class Dog: NSObject, NSMenuDelegate {
                 done = actionTime >= actionDuration
 
             case .walk(let tx, let running):
-                done = moveToward(clampX(tx, screen), speed: (running ? 235 : 52) * sp, dt)
+                done = moveToward(clampX(tx, screen), speed: (running ? 235 : 62) * sp, dt)
 
             case .jump:
                 done = updateJump()
