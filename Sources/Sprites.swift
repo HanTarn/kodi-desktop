@@ -58,7 +58,7 @@ final class SpriteBank {
 
     init() {
         let dirs = resourceDirectories()
-        for name in ["idle", "walk", "run", "sit", "sleep", "jump", "play", "stretch"] {
+        for name in ["idle", "walk", "run", "sit", "spin", "sleep", "jump", "play", "stretch"] {
             for dir in dirs {
                 var list: [Frame] = []
                 var i = 0
@@ -104,6 +104,7 @@ let ANIMS: [String: Anim] = [
     "sit":        A("sit",     [3, 4, 3, 3, 4, 4, 3, 4],             2.5, loop: true,  right: true),
     "sitContent": A("sit",     [4],                                  1,   loop: true,  right: true),
     "standUp":    A("sit",     [3, 2, 1, 0],                         10,  loop: false, right: true),
+    "spin":       A("spin",    [1, 2, 3, 4, 5, 6],                   11,  loop: false, right: true),   // one full turn, ending facing front
     "lieDown":    A("sleep",   [0, 1, 2],                            5,   loop: false, right: true),
     "sleep":      A("sleep",   [2, 3, 4, 5, 4, 3],                   1.6, loop: true,  right: true),
     "wake":       A("sleep",   [5, 1, 6, 7, 7],                      6,   loop: false, right: true),

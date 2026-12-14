@@ -11,7 +11,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Keep the 60 fps timer from being throttled by App Nap.
         activity = ProcessInfo.processInfo.beginActivity(options: .userInitiatedAllowingIdleSystemSleep,
-                                                         reason: "Animating the desktop dog")
+                                                         reason: "Animating Kodidock")
         dog.start()
     }
 

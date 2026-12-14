@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds "Desktop Dog.app", installs it into ~/Applications and launches it.
+# Builds "Kodidock.app", installs it into ~/Applications and launches it.
 # Requires Xcode or the Command Line Tools (run `xcode-select --install` once if swiftc is missing).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -9,7 +9,7 @@ if ! command -v swiftc >/dev/null 2>&1; then
   exit 1
 fi
 
-APP="Desktop Dog.app"
+APP="Kodidock.app"
 ARCH="$(uname -m)"
 rm -rf "build/$APP"
 mkdir -p "build/$APP/Contents/MacOS" "build/$APP/Contents/Resources"
@@ -18,7 +18,7 @@ echo "Compiling…"
 swiftc -O -swift-version 5 -parse-as-library \
   -target "${ARCH}-apple-macos12.0" \
   Sources/*.swift \
-  -o "build/$APP/Contents/MacOS/DesktopDog"
+  -o "build/$APP/Contents/MacOS/Kodidock"
 
 cp Info.plist "build/$APP/Contents/Info.plist"
 for d in frames; do
@@ -42,8 +42,11 @@ codesign --force --deep --sign - "build/$APP" >/dev/null 2>&1 || true
 # Install into ~/Applications (no admin password needed; Spotlight & Launchpad find it there).
 DEST="$HOME/Applications"
 mkdir -p "$DEST"
+pkill -x Kodidock 2>/dev/null || true
+# Remove the app from before it was renamed, so two dogs don't run at once.
 pkill -x DesktopDog 2>/dev/null || true
 sleep 0.3
+rm -rf "$DEST/Desktop Dog.app" "build/Desktop Dog.app"
 rm -rf "$DEST/$APP"
 cp -R "build/$APP" "$DEST/$APP"
 

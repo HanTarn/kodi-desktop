@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>Desktop Dog</string>
+    <string>Kodidock</string>
     <key>CFBundleDisplayName</key>
-    <string>Desktop Dog</string>
+    <string>Kodidock</string>
     <key>CFBundleIdentifier</key>
-    <string>local.desktopdog.app</string>
+    <string>local.kodidock.app</string>
     <key>CFBundleExecutable</key>
-    <string>DesktopDog</string>
+    <string>Kodidock</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundlePackageType</key>

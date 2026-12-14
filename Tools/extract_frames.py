@@ -26,7 +26,8 @@ PANELS = [
     ('idle',    3,  146, 165, 1530),
     ('walk',    148, 281, 165, 1530),
     ('run',     284, 410, 165, 1530),
-    ('sit',     413, 540, 160, 715),      # the spin frames to the right of the divider are not used yet
+    ('sit',     413, 540, 160, 715),
+    ('spin',    413, 540, 833, 1530),     # one full turn: front, right, back, left, front
     ('sleep',   543, 655, 165, 1530),
     ('jump',    658, 771, 165, 1530),
     ('play',    774, 894, 165, 1530),

@@ -9,14 +9,13 @@ enum Action {
     case loop(String, Double)         // looping animation for N seconds
     case walk(CGFloat, Bool)          // walk (false) or run (true) to x
     case jump(CGFloat, CGFloat)       // jump with vx, vy
-    case circle(Int)                  // turn around n times before lying down, like real dogs do
+    case circle(Int)                  // spin around n times (before lying down, like real dogs do)
     case fall                         // airborne after being dropped / thrown
     case chase(Double)                // chase the mouse cursor for N seconds
     case sleep(Double)                // nap for N seconds
     case pet                          // enjoy being petted while the cursor hovers
     case faceCursor
     case face(CGFloat)                // turn towards an x position
-    case say(String)
     case hearts(Int)
 }
 
@@ -82,8 +81,7 @@ final class Dog: NSObject, NSMenuDelegate {
     var skipCurrent = false
     var jumpPhase = 0
     var pendingJump = CGPoint.zero
-    var circleFlips = 0
-    var circleTimer: Double = 0
+    var spinsLeft = 0
     var blinkTimer: Double = 3
     var jumpCooldown: Double = 0
     var chaseStill: Double = 0
@@ -111,8 +109,6 @@ final class Dog: NSObject, NSMenuDelegate {
 
     // Effects & drawing
     var particles: [Particle] = []
-    var speech: String?
-    var speechLeft: Double = 0
     var lastDrawKey: DrawKey?
     var lastRedraw: Double = 0
     var lastOrigin = NSPoint(x: -99999, y: -99999)
@@ -160,7 +156,7 @@ final class Dog: NSObject, NSMenuDelegate {
     func start() {
         if bank.isEmpty {
             let alert = NSAlert()
-            alert.messageText = "Desktop Dog couldn't find its sprite frames."
+            alert.messageText = "Kodidock couldn't find its sprite frames."
             alert.informativeText = "Rebuild the app with ./build.sh so the frames folder is copied into the app bundle."
             alert.runModal()
             NSApp.terminate(nil)
@@ -199,7 +195,7 @@ final class Dog: NSObject, NSMenuDelegate {
         facingRight = Bool.random()
         peakY = y
         airborne = true
-        queue = [.say("Woof!"), .hearts(3), .play("happy")]
+        queue = [.hearts(3), .play("happy")]
         current = .fall
         setAnim("air")
 
@@ -280,7 +276,7 @@ final class Dog: NSObject, NSMenuDelegate {
             return false
         case .play(let n):
             return ["blink", "sitDown", "standUp"].contains(n)
-        case .walk, .loop, .chase, .faceCursor, .face, .say, .hearts:
+        case .walk, .loop, .chase, .faceCursor, .face, .hearts:
             return true
         }
     }
@@ -349,9 +345,8 @@ final class Dog: NSObject, NSMenuDelegate {
             jumpPhase = 0
             setAnim("crouch")
         case .circle(let n):
-            circleFlips = n * 2
-            circleTimer = 0.22
-            setAnim("walk")
+            spinsLeft = max(1, n)
+            setAnim("spin")
         case .fall:
             setAnim("air")
         case .chase(let d):
@@ -372,8 +367,6 @@ final class Dog: NSObject, NSMenuDelegate {
             if abs(lastMouse.x - x) > 8 { facingRight = lastMouse.x > x }
         case .face(let tx):
             if abs(tx - x) > 2 { facingRight = tx > x }
-        case .say(let text):
-            say(text)
         case .hearts(let n):
             spawnHearts(n)
         }
@@ -419,20 +412,17 @@ final class Dog: NSObject, NSMenuDelegate {
                 done = updateJump()
 
             case .circle:
-                circleTimer -= dt
-                if circleTimer <= 0 {
-                    circleFlips -= 1
-                    facingRight.toggle()
-                    circleTimer = 0.22
+                if animDone {
+                    spinsLeft -= 1
+                    if spinsLeft > 0 { setAnim("spin") }
                 }
-                done = circleFlips <= 0
+                done = spinsLeft <= 0
 
             case .fall:
                 if !airborne {
                     let height = peakY - y
                     var next: [Action] = [.play("land")]
                     if queue.isEmpty && height > 220 * sp {
-                        next.append(.say(Bool.random() ? "Again!" : "Wheee!"))
                         next.append(.play("happy"))
                     }
                     queue = next + queue
@@ -458,7 +448,7 @@ final class Dog: NSObject, NSMenuDelegate {
                     }
                 }
 
-            case .faceCursor, .face, .say, .hearts:
+            case .faceCursor, .face, .hearts:
                 done = true
             }
         }
@@ -532,7 +522,7 @@ final class Dog: NSObject, NSMenuDelegate {
             return true
         }
         if above <= 8 * sp {
-            prepend([.say("Got it!"), .hearts(3), .play("happy"), .play("playBow")])
+            prepend([.hearts(3), .play("happy"), .play("playBow")])
             return true
         }
         // Too high to reach: wait and watch, then sit down and keep an eye on it.
@@ -559,15 +549,16 @@ final class Dog: NSObject, NSMenuDelegate {
 
         add(3.0, [.loop("idle", Double.random(in: 2.5...6))])
         add(4.0, [.walk(wanderTarget(s), false), .loop("idle", Double.random(in: 1...3))])
-        add(0.6, [.say("!"), .walk(randomX(s), true), .walk(randomX(s), true), .faceCursor, .play("playBow")])
+        add(0.6, [.walk(randomX(s), true), .walk(randomX(s), true), .faceCursor, .play("playBow")])
         add(2.0, [.faceCursor, .play("sitDown"), .loop("sit", Double.random(in: 6...16)), .play("standUp")])
         add(0.9, [.faceCursor, .play("playBow"), .play("happy")])
         add(0.7, [.play("stretch")])
+        add(0.6, [.faceCursor, .circle(Int.random(in: 1...2)), .play("happy")])
         let hopDir: CGFloat = Bool.random() ? 1 : -1
         add(0.8, [.jump(hopDir * 90 * sp, 420 * sp)])
         add(0.35 + (1 - energy) * 2.2, napPlan(s))
         if chaseEnabled && cursorOnScreen && recentlyMoved {
-            add(1.2, [.say("!"), .chase(Double.random(in: 5...10))])
+            add(1.2, [.chase(Double.random(in: 5...10))])
         }
         var total = 0.0
         for o in options { total += o.0 }

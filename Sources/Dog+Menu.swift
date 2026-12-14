@@ -42,17 +42,17 @@ extension Dog {
             menu.addItem(item("login", "Open at Login", #selector(menuToggleLogin)))
         }
         menu.addItem(.separator())
-        menu.addItem(item("quit", "Quit Desktop Dog", #selector(menuQuit), "q"))
+        menu.addItem(item("quit", "Quit Kodidock", #selector(menuQuit), "q"))
 
         let si = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = si.button {
-            if let img = NSImage(systemSymbolName: "pawprint.fill", accessibilityDescription: "Desktop Dog") {
+            if let img = NSImage(systemSymbolName: "pawprint.fill", accessibilityDescription: "Kodidock") {
                 img.isTemplate = true
                 button.image = img
             } else {
                 button.title = "🐾"
             }
-            button.toolTip = "Desktop Dog"
+            button.toolTip = "Kodidock"
         }
         si.menu = menu
         statusItem = si
@@ -71,14 +71,14 @@ extension Dog {
 
     @objc func menuCome() {
         guard NSMouseInRect(lastMouse, screen.frame, false) else {
-            perform([.say("?"), .play("blink")])
+            perform([.play("blink")])
             return
         }
-        perform([.say("!"), .chase(6)])
+        perform([.chase(6)])
     }
 
     @objc func menuPlay() {
-        perform([.faceCursor, .say("Play?"), .play("playBow"), .jump(0, 460 * sp), .play("happy"), .chase(6)])
+        perform([.faceCursor, .play("playBow"), .jump(0, 460 * sp), .play("happy"), .chase(6)])
     }
 
     @objc func menuNap() {
@@ -87,7 +87,7 @@ extension Dog {
 
     @objc func menuWake() {
         if posture == .lying {
-            perform([.say("!?"), .play("wake"), .play("stretch"), .play("blink")], keepPosture: true)
+            perform([.play("wake"), .play("stretch"), .play("blink")], keepPosture: true)
         } else {
             perform([.play("stretch")])
         }
@@ -118,7 +118,7 @@ extension Dog {
         } else {
             panel.orderFrontRegardless()
             startTimer()
-            perform([.say("Woof!"), .hearts(2), .play("happy")])
+            perform([.hearts(2), .play("happy")])
         }
     }
 
@@ -133,7 +133,7 @@ extension Dog {
             } catch {
                 let alert = NSAlert()
                 alert.messageText = "Couldn't change the login setting"
-                alert.informativeText = "\(error.localizedDescription)\n\nYou can also add Desktop Dog under System Settings → General → Login Items."
+                alert.informativeText = "\(error.localizedDescription)\n\nYou can also add Kodidock under System Settings → General → Login Items."
                 if #available(macOS 14.0, *) {
                     NSApp.activate()
                 } else {

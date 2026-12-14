@@ -1,5 +1,5 @@
 #!/bin/bash
-# Double-click me in Finder to build, install and start Desktop Dog.
+# Double-click me in Finder to build, install and start Kodidock.
 cd "$(dirname "$0")"
 bash ./build.sh
 status=$?

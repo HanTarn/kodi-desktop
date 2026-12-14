@@ -6,7 +6,7 @@
 	<dict>
 		<key>Resources/AppIcon.icns</key>
 		<data>
-		lMZ58zf+VfRAAY3oHoIl+vUMSuI=
+		D1ur+lYLC0JJoMx8BTyW6Y/kdv8=
 		</data>
 		<key>Resources/frames/idle_0.png</key>
 		<data>
@@ -188,6 +188,34 @@
 		<data>
 		/7xS/PhJlygoIfvESaq92cV+Tjc=
 		</data>
+		<key>Resources/frames/spin_0.png</key>
+		<data>
+		qYIvTEFuxflGRWnEk+vP+hSrS4A=
+		</data>
+		<key>Resources/frames/spin_1.png</key>
+		<data>
+		Va0JkXcgRhMRmjJ7ZVsrn8VakDQ=
+		</data>
+		<key>Resources/frames/spin_2.png</key>
+		<data>
+		KxH7wgER3GZP9uF1ed77yudYjYI=
+		</data>
+		<key>Resources/frames/spin_3.png</key>
+		<data>
+		kueicewV9W2raNRTkcnhr46KQkM=
+		</data>
+		<key>Resources/frames/spin_4.png</key>
+		<data>
+		anR+MYZsg5kS8c05miUMq6ZA3Tg=
+		</data>
+		<key>Resources/frames/spin_5.png</key>
+		<data>
+		9OunLdAIVud9hFoNtOJIu3vq5tU=
+		</data>
+		<key>Resources/frames/spin_6.png</key>
+		<data>
+		ykN6jxuw/6zR9NbrIBics0mZfrc=
+		</data>
 		<key>Resources/frames/stretch_0.png</key>
 		<data>
 		6Jcsx27SA4JnfSASkOO53qmzAdY=
@@ -259,7 +287,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			YAuYRfL7E1hMnBkZfH71BQ6RunTOM+AmAyLBru9VDaY=
+			P4KzsARuH6clC8/Vzv8m7XXKiFvFGHleQN8uXdo33r8=
 			</data>
 		</dict>
 		<key>Resources/frames/idle_0.png</key>
@@ -575,6 +603,55 @@
 			<key>hash2</key>
 			<data>
 			YD0JEWWs93VcYWyyyzzvpBwuNDPch9qzGSaem6misAw=
+			</data>
+		</dict>
+		<key>Resources/frames/spin_0.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			K2pqsVNew976DaR9VtynJszH/v6pIkMAqPVdgOAGwbU=
+			</data>
+		</dict>
+		<key>Resources/frames/spin_1.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			v+GM3E9aLSe8+JKwC7CQICd8tCIppslx+2iccl2Z4Zw=
+			</data>
+		</dict>
+		<key>Resources/frames/spin_2.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			R6k7Moy5+C4AoT4sOnQnE3Ttq8auZhVFa/QF0d68ZGo=
+			</data>
+		</dict>
+		<key>Resources/frames/spin_3.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			OAR3ZKFlbcN5aFGjZDF7pOcZCISur//m1OkA7v9RhUY=
+			</data>
+		</dict>
+		<key>Resources/frames/spin_4.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			V8mRLegYEvzMaAqTu07Mn+mwCS0u7ZVfSmklktGr2uc=
+			</data>
+		</dict>
+		<key>Resources/frames/spin_5.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CbMhGBhcy/Fe8/okFkQXKvtmQguuPFy8g+0GEp71lck=
+			</data>
+		</dict>
+		<key>Resources/frames/spin_6.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GnwPtO28rlf0IKrP7NSBKFyLaUXx3F9hxACpnh0ZHAw=
 			</data>
 		</dict>
 		<key>Resources/frames/stretch_0.png</key>

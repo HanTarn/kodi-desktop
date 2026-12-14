@@ -81,7 +81,6 @@ extension Dog {
             queue = []
             current = nil
             setAnim("held")
-            say("Wheee!")
         }
     }
 
@@ -123,22 +122,22 @@ extension Dog {
         lastClickTime = now
         if airborne { spawnHearts(1); return }
         if posture == .lying {
-            perform([.say("!?"), .play("wake"), .play("stretch"), .faceCursor, .hearts(2), .play("happy")], keepPosture: true)
+            perform([.play("wake"), .play("stretch"), .faceCursor, .hearts(2), .play("happy")], keepPosture: true)
             return
         }
         if clickCombo >= 3 {
             clickCombo = 0
-            perform([.faceCursor, .say("Woof woof!"), .hearts(5), .jump(0, 620 * sp), .play("happy"), .play("playBow"), .chase(6)])
+            perform([.faceCursor, .hearts(5), .jump(0, 620 * sp), .play("happy"), .play("playBow"), .chase(6)])
             return
         }
         if posture == .sitting && Bool.random() {
-            perform([.faceCursor, .say("Woof!"), .hearts(2), .loop("sit", 2.5), .play("standUp")], keepPosture: true)
+            perform([.faceCursor, .hearts(2), .loop("sit", 2.5), .play("standUp")], keepPosture: true)
             return
         }
         switch Int.random(in: 0..<4) {
-        case 0:  perform([.faceCursor, .say("Woof!"), .hearts(2), .jump(0, 460 * sp), .play("happy")])
-        case 1:  perform([.faceCursor, .say("♥"), .hearts(3), .play("happy")])
-        case 2:  perform([.faceCursor, .say("Play?"), .play("playBow"), .chase(5)])
+        case 0:  perform([.faceCursor, .hearts(2), .jump(0, 460 * sp), .play("happy")])
+        case 1:  perform([.faceCursor, .hearts(3), .play("happy")])
+        case 2:  perform([.faceCursor, .play("playBow"), .chase(5)])
         default: perform([.faceCursor, .hearts(2), .play("blink"), .play("playBow")])
         }
     }
@@ -158,7 +157,7 @@ extension Dog {
         }
         if excitement > 0.55 {
             excitement = 0
-            perform([.say("!"), .chase(Double.random(in: 7...13))])
+            perform([.chase(Double.random(in: 7...13))])
         }
     }
 }

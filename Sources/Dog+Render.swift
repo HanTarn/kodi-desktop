@@ -1,4 +1,4 @@
-// Drawing the dog, its shadow, hearts, speech bubbles and the sleepy Zzz.
+// Drawing the dog, its shadow, hearts and the sleepy Zzz.
 
 import AppKit
 
@@ -46,7 +46,7 @@ extension Dog {
         let idx = a.map { $0.frames[min(animPos, $0.frames.count - 1)] } ?? 0
         let shadowStep = airborne ? Int((y - floorY(screen)) / 4) : 0
         let key = DrawKey(sheet: a?.sheet ?? "", index: idx, flipped: isFlipped, shadowStep: shadowStep)
-        var need = key != lastDrawKey || !particles.isEmpty || speech != nil
+        var need = key != lastDrawKey || !particles.isEmpty
         // The Zzz drift continuously; 20 fps is plenty and saves battery while he naps.
         if !need && isSleepingAnim && now - lastRedraw > 1.0 / 20 { need = true }
         if need {
@@ -57,11 +57,6 @@ extension Dog {
     }
 
     // MARK: Effects
-
-    func say(_ text: String) {
-        speech = text
-        speechLeft = 1.5
-    }
 
     func headPoint(in bounds: NSRect) -> NSPoint {
         guard let f = currentFrame() else { return NSPoint(x: bounds.midX, y: bounds.midY) }
@@ -91,10 +86,6 @@ extension Dog {
             }
         }
         particles.removeAll { $0.age > $0.life }
-        if speech != nil {
-            speechLeft -= dt
-            if speechLeft <= 0 { speech = nil }
-        }
     }
 
     // MARK: Rendering
@@ -128,7 +119,6 @@ extension Dog {
 
         if isSleepingAnim { drawZzz(bounds) }
         drawHearts()
-        if let text = speech { drawBubble(text, bounds) }
     }
 
     func drawZzz(_ bounds: NSRect) {
@@ -166,40 +156,5 @@ extension Dog {
             let sz = str.size()
             str.draw(at: NSPoint(x: p.x - sz.width / 2, y: p.y - sz.height / 2))
         }
-    }
-
-    func drawBubble(_ text: String, _ bounds: NSRect) {
-        let alpha = CGFloat(min(1, speechLeft / 0.3))
-        let attrs: [NSAttributedString.Key: Any] = [
-            .font: NSFont.systemFont(ofSize: 12, weight: .bold),
-            .foregroundColor: NSColor(calibratedWhite: 0.18, alpha: alpha),
-        ]
-        let str = NSAttributedString(string: text, attributes: attrs)
-        let ts = str.size()
-        let h = headPoint(in: bounds)
-        let bw = ts.width + 14
-        let bh = ts.height + 6
-        var bx = h.x - bw / 2 + dir * 10
-        bx = min(max(bx, 2), bounds.width - bw - 2)
-        let by = min(h.y + spriteH * 0.26, bounds.height - bh - 8)
-        let bubble = NSRect(x: bx, y: by, width: bw, height: bh)
-
-        let path = NSBezierPath(roundedRect: bubble, xRadius: bh / 2, yRadius: bh / 2)
-        let tailX = min(max(h.x, bubble.minX + 10), bubble.maxX - 10)
-        let tail = NSBezierPath()
-        tail.move(to: NSPoint(x: tailX - 5, y: bubble.minY + 1))
-        tail.line(to: NSPoint(x: tailX, y: bubble.minY - 6))
-        tail.line(to: NSPoint(x: tailX + 5, y: bubble.minY + 1))
-        tail.close()
-
-        NSColor(calibratedWhite: 1, alpha: 0.96 * alpha).setFill()
-        NSColor(calibratedWhite: 0.55, alpha: 0.7 * alpha).setStroke()
-        path.lineWidth = 1
-        path.fill()
-        path.stroke()
-        tail.fill()
-        NSColor(calibratedWhite: 1, alpha: 0.96 * alpha).setFill()
-        NSRect(x: tailX - 4, y: bubble.minY, width: 8, height: 2).fill()
-        str.draw(at: NSPoint(x: bubble.minX + 7, y: bubble.minY + 3))
     }
 }
