@@ -30,14 +30,84 @@ final class DogView: NSView {
     }
 }
 
+// MARK: - Pixel sprites for the hearts and Zzz
+
+/// A tiny pixel-art sprite. '#' is the main colour, 'H' a highlight, '.' empty; the
+/// outline is added automatically around the drawn pixels so it matches the dog's
+/// (`corners: false` leaves out the diagonal outline pixels, which keeps letters open).
+struct PixelGlyph {
+    let w: Int
+    let h: Int
+    let cells: [(x: Int, y: Int, color: Int)]     // y counts up from the bottom; 0 = outline, 1 = main, 2 = highlight
+
+    init(_ rows: [String], corners: Bool = true) {
+        let grid = rows.map { Array($0) }
+        let gh = grid.count, gw = grid.map { $0.count }.max() ?? 0
+        w = gw + 2
+        h = gh + 2
+        func at(_ x: Int, _ y: Int) -> Character {
+            guard y >= 0, y < gh, x >= 0, x < grid[y].count else { return "." }
+            return grid[y][x]
+        }
+        var list: [(x: Int, y: Int, color: Int)] = []
+        for y in -1...gh {
+            for x in -1...gw {
+                let c = at(x, y)
+                let color: Int
+                if c == "#" { color = 1 } else if c == "H" { color = 2 } else {
+                    var edge = false
+                    for dy in -1...1 {
+                        for dx in -1...1 where (corners || dx == 0 || dy == 0) && at(x + dx, y + dy) != "." { edge = true }
+                    }
+                    if !edge { continue }
+                    color = 0
+                }
+                list.append((x: x + 1, y: gh - y, color: color))
+            }
+        }
+        cells = list
+    }
+
+    static let heart = PixelGlyph([
+        ".##.##.",
+        "#H#####",
+        "#######",
+        ".#####.",
+        "..###..",
+        "...#...",
+    ])
+    static let bigZ = PixelGlyph([
+        "#####",
+        "...#.",
+        "..#..",
+        ".#...",
+        "#####",
+    ], corners: false)
+    static let smallZ = PixelGlyph([
+        "####",
+        "..#.",
+        ".#..",
+        "####",
+    ], corners: false)
+}
+
 extension Dog {
 
-    /// The frame, centred on the window, standing on the shared paw line.
-    func spriteRect(for f: Frame, in bounds: NSRect) -> NSRect {
-        let w = CGFloat(f.w) * scale
-        let h = CGFloat(f.h) * scale
-        return NSRect(x: (bounds.width - w) / 2, y: baseY, width: w, height: h)
+    var backing: CGFloat { return panel?.backingScaleFactor ?? screen.backingScaleFactor }
+
+    /// Rounds a length to whole device pixels.
+    func snap(_ v: CGFloat) -> CGFloat { return (v * backing).rounded() / backing }
+
+    /// The canvas, centred on the window, standing on the shared paw line, sized and placed
+    /// on whole device pixels so the pre-scaled frame is drawn 1:1.
+    func spriteRect(in bounds: NSRect) -> NSRect {
+        let w = snap(kCanvasW * scale)
+        let h = snap(kCanvasH * scale)
+        return NSRect(x: snap((bounds.width - w) / 2), y: baseY, width: w, height: h)
     }
+
+    /// Size of one pixel of the hearts and Zzz, matched to the chunkiness of the dog's art.
+    var effectPixel: CGFloat { return max(1 / backing, snap(scale * 2.1)) }
 
     var isSleepingAnim: Bool { return animName == "sleep" }
 
@@ -48,7 +118,7 @@ extension Dog {
         let key = DrawKey(sheet: a?.sheet ?? "", index: idx, flipped: isFlipped, shadowStep: shadowStep)
         var need = key != lastDrawKey || !particles.isEmpty
         // The Zzz drift continuously; 20 fps is plenty and saves battery while he naps.
-        if !need && isSleepingAnim && now - lastRedraw > 1.0 / 20 { need = true }
+        if !need && isSleepingAnim && now - lastRedraw > 1.0 / 20 - 0.005 { need = true }
         if need {
             lastDrawKey = key
             lastRedraw = now
@@ -59,8 +129,7 @@ extension Dog {
     // MARK: Effects
 
     func headPoint(in bounds: NSRect) -> NSPoint {
-        guard let f = currentFrame() else { return NSPoint(x: bounds.midX, y: bounds.midY) }
-        let r = spriteRect(for: f, in: bounds)
+        let r = spriteRect(in: bounds)
         var hx = r.midX + dir * spriteW * 0.17
         var hy = r.minY + spriteH * 0.72
         if animName == "sleep" || animName == "lieDown" { hy = r.minY + spriteH * 0.42; hx = r.midX + dir * spriteW * 0.2 }
@@ -73,7 +142,7 @@ extension Dog {
         for i in 0..<n {
             particles.append(Particle(x: h.x + CGFloat.random(in: -10...10), y: h.y + CGFloat(i) * 3,
                                       vx: CGFloat.random(in: -14...14), vy: CGFloat.random(in: 26...44),
-                                      age: -Double(i) * 0.18, life: 1.3, size: CGFloat.random(in: 11...15)))
+                                      age: -Double(i) * 0.18, life: 1.3))
         }
     }
 
@@ -92,7 +161,7 @@ extension Dog {
 
     func render(in ctx: CGContext, bounds: NSRect) {
         guard let f = currentFrame() else { return }
-        let rect = spriteRect(for: f, in: bounds)
+        let rect = spriteRect(in: bounds)
 
         // Soft ground shadow, fading as the dog leaves the ground.
         if !dragging {
@@ -107,54 +176,65 @@ extension Dog {
             }
         }
 
+        // Resampled once to the exact device-pixel size; drawn without any further filtering.
+        let img = f.image(pixelsWide: Int((rect.width * backing).rounded()),
+                          high: Int((rect.height * backing).rounded()))
         ctx.saveGState()
-        ctx.interpolationQuality = .high
+        ctx.interpolationQuality = .none
         if isFlipped {
             ctx.translateBy(x: rect.midX, y: 0)
             ctx.scaleBy(x: -1, y: 1)
             ctx.translateBy(x: -rect.midX, y: 0)
         }
-        ctx.draw(f.image, in: rect)
+        ctx.draw(img, in: rect)
         ctx.restoreGState()
 
-        if isSleepingAnim { drawZzz(bounds) }
-        drawHearts()
+        if isSleepingAnim { drawZzz(ctx, bounds) }
+        drawHearts(ctx)
     }
 
-    func drawZzz(_ bounds: NSRect) {
+    /// Draws a pixel sprite centred on `c`, on whole device pixels.
+    func drawGlyph(_ g: PixelGlyph, centre c: NSPoint, pixel p: CGFloat, colors: [CGColor], alpha: CGFloat,
+                   in ctx: CGContext) {
+        guard alpha > 0.01 else { return }
+        let ox = snap(c.x - CGFloat(g.w) * p / 2)
+        let oy = snap(c.y - CGFloat(g.h) * p / 2)
+        ctx.saveGState()
+        ctx.setAlpha(alpha)
+        for cell in g.cells {
+            ctx.setFillColor(colors[cell.color])
+            ctx.fill(CGRect(x: ox + CGFloat(cell.x) * p, y: oy + CGFloat(cell.y) * p, width: p, height: p))
+        }
+        ctx.restoreGState()
+    }
+
+    func drawZzz(_ ctx: CGContext, _ bounds: NSRect) {
         let h = headPoint(in: bounds)
         let d: CGFloat = dir
         let phase = now * 0.45
+        let p = effectPixel
+        let colors = [CGColor(gray: 1, alpha: 0.95),
+                      CGColor(red: 0.42, green: 0.52, blue: 0.86, alpha: 1),
+                      CGColor(red: 0.42, green: 0.52, blue: 0.86, alpha: 1)]
         for i in 0..<3 {
-            var p = phase + Double(i) / 3.0
-            p -= floor(p)
-            let a = CGFloat(sin(p * Double.pi))
-            let size = (9 + 7 * CGFloat(p)) * max(0.8, sqrt(sp))
-            let pt = NSPoint(x: h.x + d * (6 + CGFloat(p) * 22) * sp - size / 3,
-                             y: h.y + 8 + CGFloat(p) * 30 * sp)
-            let attrs: [NSAttributedString.Key: Any] = [
-                .font: NSFont.systemFont(ofSize: size, weight: .heavy),
-                .foregroundColor: NSColor(calibratedRed: 0.42, green: 0.52, blue: 0.86, alpha: a),
-                .strokeColor: NSColor(calibratedWhite: 1, alpha: a * 0.9),
-                .strokeWidth: -3.0,
-            ]
-            NSAttributedString(string: "z", attributes: attrs).draw(at: pt)
+            var t = phase + Double(i) / 3.0
+            t -= floor(t)
+            let a = CGFloat(sin(t * Double.pi))
+            let pt = NSPoint(x: h.x + d * (8 + CGFloat(t) * 22) * sp,
+                             y: h.y + 14 + CGFloat(t) * 30 * sp)
+            drawGlyph(t < 0.4 ? .smallZ : .bigZ, centre: pt, pixel: p, colors: colors, alpha: a, in: ctx)
         }
     }
 
-    func drawHearts() {
-        for p in particles where p.age > 0 {
-            let t = p.age / p.life
+    func drawHearts(_ ctx: CGContext) {
+        let p = effectPixel
+        let colors = [CGColor(red: 0.40, green: 0.13, blue: 0.17, alpha: 1),
+                      CGColor(red: 1.0, green: 0.40, blue: 0.54, alpha: 1),
+                      CGColor(red: 1.0, green: 0.86, blue: 0.90, alpha: 1)]
+        for q in particles where q.age > 0 {
+            let t = q.age / q.life
             let a = CGFloat(t < 0.15 ? t / 0.15 : (1 - t) / 0.85)
-            let attrs: [NSAttributedString.Key: Any] = [
-                .font: NSFont.systemFont(ofSize: p.size * (0.8 + 0.3 * CGFloat(min(1, t * 3))), weight: .bold),
-                .foregroundColor: NSColor(calibratedRed: 1.0, green: 0.38, blue: 0.52, alpha: max(0, a)),
-                .strokeColor: NSColor(calibratedWhite: 1, alpha: max(0, a)),
-                .strokeWidth: -3.0,
-            ]
-            let str = NSAttributedString(string: "♥", attributes: attrs)
-            let sz = str.size()
-            str.draw(at: NSPoint(x: p.x - sz.width / 2, y: p.y - sz.height / 2))
+            drawGlyph(.heart, centre: NSPoint(x: q.x, y: q.y), pixel: p, colors: colors, alpha: max(0, a), in: ctx)
         }
     }
 }

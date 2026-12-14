@@ -49,14 +49,14 @@ extension Dog {
         let wf = panel.frame
         let vxp = m.x - wf.minX
         let vyp = m.y - wf.minY
-        let rect = spriteRect(for: f, in: NSRect(origin: .zero, size: wf.size))
+        let rect = spriteRect(in: NSRect(origin: .zero, size: wf.size))
         if !rect.contains(NSPoint(x: vxp, y: vyp)) { return false }
-        var px = (vxp - rect.minX) / scale
+        var px = (vxp - rect.minX) / rect.width * CGFloat(f.w)
         if isFlipped { px = CGFloat(f.w) - px }
-        let py = (rect.maxY - vyp) / scale
+        let py = (rect.maxY - vyp) / rect.height * CGFloat(f.h)
         // A little forgiveness around the fluffy edges.
-        for dy in stride(from: -3, through: 3, by: 3) {
-            for dx in stride(from: -3, through: 3, by: 3) {
+        for dy in stride(from: -4, through: 4, by: 4) {
+            for dx in stride(from: -4, through: 4, by: 4) {
                 if f.alphaAt(x: Int(px) + dx, yFromTop: Int(py) + dy) > 40 { return true }
             }
         }
@@ -142,20 +142,22 @@ extension Dog {
         }
     }
 
-    /// Noticing a fast-moving cursor nearby makes the dog want to chase it.
+    /// Noticing a cursor wiggled right next to him makes the dog want to chase it.
+    /// Ordinary mouse use near the bottom of the screen (the Dock, a taskbar) shouldn't:
+    /// it takes a fast, sustained wiggle close by, and he rests a while after each chase.
     func considerCursor(_ dt: Double) {
-        guard chaseEnabled, !airborne, posture != .lying else { excitement = 0; return }
+        guard chaseEnabled, !airborne, posture != .lying, now >= chaseRestUntil else { excitement = 0; return }
         if case .chase? = current { return }
         guard isInterruptible else { return }
-        guard NSMouseInRect(lastMouse, screen.frame, false) else { excitement = 0; return }
+        guard cursorReachable(screen) else { excitement = 0; return }
         let dx = abs(lastMouse.x - x)
         let dy = lastMouse.y - y
-        if mouseSpeed > 650 && dx < 450 * sp && dy < 450 * sp {
+        if mouseSpeed > 1100 && dx < 300 * sp && dy < 300 * sp {
             excitement += dt * 1.6
         } else {
-            excitement = max(0, excitement - dt * 0.4)
+            excitement = max(0, excitement - dt * 0.8)
         }
-        if excitement > 0.55 {
+        if excitement > 0.9 {
             excitement = 0
             perform([.chase(Double.random(in: 7...13))])
         }

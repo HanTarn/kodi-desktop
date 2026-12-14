@@ -37,6 +37,7 @@ extension Dog {
         sizeItem.submenu = sizeMenu
         menu.addItem(sizeItem)
 
+        menu.addItem(item("fullScreen", "Show Over Full-Screen Apps", #selector(menuToggleFullScreen)))
         menu.addItem(item("hide", "Hide Dog", #selector(menuToggleHide)))
         if #available(macOS 13.0, *) {
             menu.addItem(item("login", "Open at Login", #selector(menuToggleLogin)))
@@ -62,6 +63,7 @@ extension Dog {
 
     func refreshMenu() {
         menuItems["chase"]?.state = chaseEnabled ? .on : .off
+        menuItems["fullScreen"]?.state = showInFullScreen ? .on : .off
         menuItems["hide"]?.title = isHidden ? "Show Dog" : "Hide Dog"
         for i in sizeItems { i.state = (i.tag == Int((scale * 100).rounded())) ? .on : .off }
         if #available(macOS 13.0, *) {
@@ -70,7 +72,7 @@ extension Dog {
     }
 
     @objc func menuCome() {
-        guard NSMouseInRect(lastMouse, screen.frame, false) else {
+        guard cursorReachable(screen) else {
             perform([.play("blink")])
             return
         }
@@ -96,6 +98,12 @@ extension Dog {
     @objc func menuToggleChase() {
         chaseEnabled.toggle()
         defaults.set(chaseEnabled, forKey: "chase")
+    }
+
+    @objc func menuToggleFullScreen() {
+        showInFullScreen.toggle()
+        defaults.set(showInFullScreen, forKey: "fullScreen")
+        applySpaces()
     }
 
     @objc func menuSize(_ sender: NSMenuItem) {
